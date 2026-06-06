@@ -1,0 +1,22 @@
+// create meds.blade.php in resources/views
+@extends('app')
+<ul>
+    @foreach ($meds as $med)
+        <li><a href="{{ route('meds.show', $med) }}">{{ $med->name }}</a></li>
+            <ul>
+                <li>Description: {{ $med->description }}</li>
+                <li>Dosage: {{ $med->dosage }}</li>
+                <li>Frequency: {{ $med->frequency }}</li>
+            </ul>
+            <ul>
+                <li><a href="{{ route('meds.edit', $med) }}">Edit</a></li>
+                <li>
+                    <form action="{{ route('meds.destroy', $med) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Delete</button>
+                    </form>
+                </li>
+            </ul>
+    @endforeach
+</ul>

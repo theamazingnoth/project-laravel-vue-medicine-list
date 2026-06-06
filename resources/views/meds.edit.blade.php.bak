@@ -1,0 +1,27 @@
+// create meds.edit.blade.php in resources/views
+@extends('app')
+
+@section('content')
+    <h1>Edit Medicine</h1>
+    <form action="{{ route('meds.update', $med) }}" method="POST">
+        @csrf
+        @method('PUT')
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" name="name" id="name" value="{{ $med->name }}" required>
+        </div>
+        <div>
+            <label for="description">Description:</label>
+            <textarea name="description" id="description">{{ $med->description }}</textarea>
+        </div>
+        <div>
+            <label for="dosage">Dosage:</label>
+            <input type="text" name="dosage" id="dosage" value="{{ $med->dosage }}">
+        </div>
+        <div>
+            <label for="frequency">Frequency:</label>
+            <input type="text" name="frequency" id="frequency" value="{{ $med->frequency }}">
+        </div>
+        <button type="submit">Update</button>
+    </form>
+@endsection

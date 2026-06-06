@@ -1,0 +1,9 @@
+// create meds.show.blade.php in resources/views
+@extends('app')
+
+@section('content')
+    <h1>{{ $med->name }}</h1>
+    <p>Description: {{ $med->description }}</p>
+    <p>Dosage: {{ $med->dosage }}</p>
+    <p>Frequency: {{ $med->frequency }}</p>
+@endsection

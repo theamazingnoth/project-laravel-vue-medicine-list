@@ -1,0 +1,30 @@
+// create form for creating a new med
+// This is a simple Blade template for the create form. You can customize it as needed.
+@extends('layouts.app')
+@section('content')
+<div class="container">
+    <h1 class="text-2xl font-bold mb-4">Create a New Med</h1>
+    <form action="{{ route('meds.store') }}" method="POST">
+        @csrf
+        <div class="mb-4">
+            <label for="name" class="block text-gray-700 font-bold mb-2">Name:</label>
+            <input type="text" name="name" id="name" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+        </div>
+        <div class="mb-4">
+            <label for="description" class="block text-gray-700 font-bold mb-2">Description:</label>
+            <textarea name="description" id="description" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"></textarea>
+        </div>
+        <div class="mb-4">
+            <label for="dosage" class="block text-gray-700 font-bold mb-2">Dosage:</label>
+            <input type="text" name="dosage" id="dosage" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+        </div>
+        <div class="mb-4">
+            <label for="frequency" class="block text-gray-700 font-bold mb-2">Frequency:</label>
+            <input type="text" name="frequency" id="frequency" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+        </div>
+        <div class="flex items-center justify-between">
+            <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Create Med</button>
+        </div>
+    </form>
+</div>
+@endsection 
