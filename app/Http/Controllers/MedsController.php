@@ -98,8 +98,14 @@ class MedsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Meds $medicine)
+    public function destroy($id)
     {
+        // find the specified med
+        $medicine = Meds::find($id);
+
+        if (!($medicine->id > 0)) {
+            return response()->json(['message' => 'Medicine not found'], 404);
+        }
         // delete the specified med
         $medicine->delete();
 

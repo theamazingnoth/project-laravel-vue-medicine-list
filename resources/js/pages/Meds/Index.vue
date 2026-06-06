@@ -3,11 +3,11 @@
     <div class="p-6 bg-black border-b border-gray-200">
         <h1 class="text-2xl font-bold mb-4">Meds Index</h1>
         <p>This is the index page for meds.</p>
+        <a :href="`/meds/create`" class="text-blue-500 hover:underline">Create Medicine</a>
     </div>
     <div class="p-6 bg-black border-b border-gray-200">
-        <a :href="`/meds/create`" class="text-blue-500 hover:underline">Create Medicine</a>
         <h2 class="text-xl font-bold mb-4">List of Meds</h2>
-        <table class="min-w-full divide-y divide-gray-200">
+        <table ref="pdfTable"class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">
                 <tr>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
@@ -31,8 +31,15 @@
             </tbody>
         </table>
     </div>
+    <button 
+      @click="exportToPDF"
+        class="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+    >
+        Download PDF
+    </button>
 </template>
 <script>
+import html2pdf from 'html2pdf.js';
  
 export default {
     name: 'MedsIndex',
@@ -54,7 +61,7 @@ export default {
     methods: {
         deleteMed(id) {
             if (confirm('Are you sure you want to delete this med?')) {
-                fetch(`/meds/${id}`, {
+                fetch(`/api/meds/${id}`, {
                     method: 'DELETE',
                     //headers: {
                         //'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
@@ -64,6 +71,7 @@ export default {
                     if (response.ok) {
                         this.meds = this.meds.filter(med => med.id !== id);
                     } else {
+                        alert('Failed to delete med');
                         console.error('Failed to delete med');
                     }
                 })
@@ -72,6 +80,19 @@ export default {
                 });
             }
         },
+        exportToPDF() {
+            const element = this.$refs.pdfTable;
+      
+            const options = {
+                margin: 10,
+                filename: 'Medicine-List-' + new Date().toISOString().slice(0, 10) + '.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+    
+            html2pdf().set(options).from(element).save();
+        }
     },
 };
 

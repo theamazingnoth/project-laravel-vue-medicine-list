@@ -4,7 +4,7 @@
         <p>This is the edit page for a specific med.</p>
     </div>
     <div class="p-6 bg-grey border-b border-gray-200">
-        <form action="/meds" method="POST">
+        <form action="/api/meds" method="POST">
             <div class="mb-4">
                 <label for="name" class="block text-gray-700 font-bold mb-2">Name</label>
                 <input type="text" id="name" name="name" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
