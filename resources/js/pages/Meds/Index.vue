@@ -82,6 +82,14 @@ export default {
         },
         exportToPDF() {
             const element = this.$refs.pdfTable;
+            // remove the last column (Delete) from the PDF export
+            const headers = element.querySelectorAll('th');
+            headers[headers.length - 1].remove();
+            const rows = element.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                cells[cells.length - 1].remove();
+            });
       
             const options = {
                 margin: 10,
